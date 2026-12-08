@@ -387,6 +387,24 @@ config NULL_TTY
 
 	  If unsure, say N.
 
+config TTY_BT
+	tristate "Bluetooth serial console tty"
+	help
+	  This driver provides /dev/ttyBT0, a virtual serial tty whose byte
+	  stream is exchanged with userspace through /dev/btlink0.  It is
+	  intended for devices without a physical serial port: userspace
+	  (BlueZ and a small bridge) owns the Bluetooth side, while the
+	  kernel provides the console tty, so the tty can be used for a login
+	  prompt and, when the driver is built in, as a kernel console with
+	  "console=ttyBT0".
+
+	  While no userspace transport is attached to /dev/btlink0, writes to
+	  the tty are discarded, like an unplugged serial adapter.  A getty
+	  on /dev/ttyBT0 provides the usual username/password login.
+
+	  To compile this driver as a module, choose M here: the module will
+	  be called bt_tty.
+
 config VCC
 	tristate "Sun Virtual Console Concentrator"
 	depends on SUN_LDOMS
